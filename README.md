@@ -21,3 +21,6 @@ Open `index.html` in a browser to try it. The demo shows how AI could automate o
 - Type `payment`, `volunteer`, or `newsletter` into the command bar and press Enter.
 
 This is intentionally local-only: there are no external services, API keys, or real member data involved.
+
+## Built With
+Built entirely by [Codex](https://chatgpt.com/codex/cloud) from OpenAI
