@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Membership Ops Copilot</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Primary">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">◆</span>
+          <span>Riverside Institute</span>
+        </div>
+        <nav class="nav-list">
+          <button class="nav-item active"><span>⌂</span>Command center</button>
+          <button class="nav-item"><span>□</span>Event queue <b>12</b></button>
+          <button class="nav-item"><span>✉</span>Inbox triage <b>8</b></button>
+          <button class="nav-item"><span>◌</span>CRM</button>
+          <button class="nav-item"><span>♡</span>Volunteers</button>
+          <button class="nav-item"><span>☊</span>Mailchimp</button>
+          <button class="nav-item"><span>▥</span>Reports</button>
+          <button class="nav-item"><span>⚡</span>Automations</button>
+          <button class="nav-item"><span>▤</span>Templates</button>
+        </nav>
+        <div class="team">
+          <p>Institute team</p>
+          <div class="avatars" aria-label="Team members">
+            <span>AB</span><span>LM</span><span>JT</span><span>SP</span><span>+6</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <h1>Membership Ops Copilot</h1>
+          <label class="command">
+            <span>⌕</span>
+            <input id="commandInput" type="search" placeholder="Ask or run a command..." />
+          </label>
+          <div class="user">
+            <button class="icon-button" aria-label="Notifications">●</button>
+            <span class="avatar">AB</span>
+            <div>
+              <strong>Avery Bennett</strong>
+              <small>Membership Ops</small>
+            </div>
+          </div>
+        </header>
+
+        <section class="tabs" aria-label="Views">
+          <button class="tab active" data-view="queue">Event queue</button>
+          <button class="tab" data-view="inbox">Inbox triage <span>8</span></button>
+          <button class="tab" data-view="newsletter">Newsletter</button>
+          <button class="tab" data-view="automations">Automation health</button>
+        </section>
+
+        <div class="content-grid">
+          <section class="panel queue-panel" aria-labelledby="queue-title">
+            <div class="panel-header">
+              <div>
+                <h2 id="queue-title">Event queue</h2>
+                <p>Group event registrations and follow-ups</p>
+              </div>
+              <div class="toolbar">
+                <button id="filterHigh">⚑ Risk</button>
+                <button id="clearFilters">↻ Reset</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Event</th>
+                    <th>Task</th>
+                    <th>Contact</th>
+                    <th>Status</th>
+                    <th>Risk</th>
+                    <th>Due</th>
+                    <th>Owner</th>
+                  </tr>
+                </thead>
+                <tbody id="eventRows"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <aside class="panel copilot" aria-labelledby="copilot-title">
+            <div class="copilot-title">
+              <span class="spark">✦</span>
+              <h2 id="copilot-title">AI Copilot</h2>
+              <button class="icon-button" aria-label="Collapse">⌃</button>
+            </div>
+            <div class="selected-case">
+              <span class="pill teal">Inbox triage</span>
+              <h3 id="caseTitle">Query from Priya Patel</h3>
+              <p id="caseMeta">Helping Hands Org · Apr 28, 10:32 AM</p>
+              <blockquote id="caseMessage">
+                Hi team, we’re excited to attend the Nonprofit Finance Workshop. Our payment didn’t go through. Can you resend the invoice or share another payment option?
+              </blockquote>
+            </div>
+            <label class="reply-label" for="replyText">Suggested reply</label>
+            <textarea id="replyText" rows="7"></textarea>
+            <div class="confidence">
+              <span>Confidence</span>
+              <strong id="confidenceValue">92%</strong>
+              <div><i id="confidenceBar"></i></div>
+            </div>
+            <fieldset class="actions">
+              <legend>Recommended actions</legend>
+              <label><input type="checkbox" checked /> Re-send invoice</label>
+              <label><input type="checkbox" checked /> Add ACH and cheque options</label>
+              <label><input type="checkbox" /> Tag as payment issue</label>
+              <label><input type="checkbox" /> Set follow-up reminder</label>
+            </fieldset>
+            <button id="generateActions" class="primary">✦ Generate actions</button>
+            <p id="copilotStatus" class="status-note">Copilot uses your data. Review for accuracy.</p>
+          </aside>
+
+          <section class="panel newsletter" aria-labelledby="newsletter-title">
+            <div class="panel-header compact">
+              <h2 id="newsletter-title">Newsletter</h2>
+              <select id="campaignSelect" aria-label="Campaign">
+                <option>April Newsletter</option>
+                <option>Volunteer Digest</option>
+                <option>Event Roundup</option>
+              </select>
+            </div>
+            <div class="metrics">
+              <article><span>Recipients</span><strong id="recipients">5,842</strong></article>
+              <article><span>Open rate</span><strong id="openRate">42.3%</strong><em>▲ 6.1pp</em></article>
+              <article><span>Click rate</span><strong id="clickRate">8.7%</strong><em>▲ 1.3pp</em></article>
+              <article><span>Unsubscribed</span><strong id="unsubscribed">29</strong><em>▼ 4</em></article>
+            </div>
+            <ol id="topLinks" class="links"></ol>
+          </section>
+
+          <section class="panel automations" aria-labelledby="automation-title">
+            <div class="panel-header compact">
+              <h2 id="automation-title">Automation health</h2>
+              <button id="runAudit">Run audit</button>
+            </div>
+            <div id="automationRows" class="automation-list"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
